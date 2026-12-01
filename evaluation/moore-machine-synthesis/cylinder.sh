@@ -1,1 +1,1 @@
-java -jar ../../jars/plant-automaton-generator.jar cylinder.sc --actionNames home,end --eventNames extend,retract,wait --ltl cylinder.ltl --size 3 --tree tree.gv --deterministic --bfsConstraints
+java -jar ../../jars/plant-automaton-generator.jar ../plant-synthesis/cylinder.sc --actionNames home,end --eventNames extend,retract,wait --ltl ../plant-synthesis/cylinder.ltl --size 3 --tree tree.gv --deterministic --bfsConstraints

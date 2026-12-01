@@ -169,7 +169,6 @@ cd evaluation/plant-synthesis
 ln -s ../../c-lib .
 ./cylinder.sh
 ./water-level.sh
-./vver.sh
 ```
 
 ## Plant model synthesis from behavior traces only
@@ -179,7 +178,7 @@ ln -s ../../c-lib .
 *2. Explicit-state method* [[4]](#ref-iecon). Enhanced explicit-state plant model construction with completion of trace-unsupported transitions based on input proximity:
 
 ```bash
-java -jar jars/apros-builder.jar --type explicit-state --config <config file> --dataset <dataset file>
+java -jar jars/continuous-trace-builder.jar --type explicit-state --config <config file> --dataset <dataset file>
 ```
 
 Configuration files describe inputs and outputs of the plant model. A dataset file must be precompiled from traces represented in the format of the Apros continuous process simulator. Examples of configuration, a script to generate traces and a script to precompile a dataset can be found in [evaluation/counter](/evaluation/counter).
@@ -187,7 +186,7 @@ Configuration files describe inputs and outputs of the plant model. A dataset fi
 *3. Constraint-based (symbolic) method* [[4]](#ref-iecon). Synthesizes purely symbolic models which are easier for the verifier [NuSMV](http://nusmv.fbk.eu/) to process. Run:
 
 ```bash
-java -jar jars/apros-builder.jar --type constraint-based --config <config file> --dataset <dataset file> --constraintBasedDisableOIO_CONSTRAINTS --constraintBasedDisableFAIRNESS_CONSTRAINTS
+java -jar jars/continuous-trace-builder.jar --type constraint-based --config <config file> --dataset <dataset file> --constraintBasedDisableOIO_CONSTRAINTS --constraintBasedDisableMONOTONIC_FAIRNESS_CONSTRAINTS --constraintBasedDisableCOMPLEX_FAIRNESS_CONSTRAINTS
 ```
 
 *4. Modular method* [[5]](#ref-etfa). Modular explicit-state plant model construction. An example is given in [evaluation/counter/modular.sh](/evaluation/counter/modular.sh).
@@ -235,7 +234,7 @@ Auxiliary tools (for experiments, etc.), also generated in the `jars` directory:
 2. <a id="ref-sttt"></a>Ulyantsev V., Buzhinsky I., Shalyto A. Exact finite-state machine identification from scenarios and temporal properties. *International Journal on Software Tools for Technology Transfer*, 20(1), pp. 35–55, 2018. DOI: [10.1007/s10009-016-0442-1](https://doi.org/10.1007/s10009-016-0442-1). Preprint: [arXiv:1601.06945](https://arxiv.org/abs/1601.06945)
 3. <a id="ref-tii"></a>Buzhinsky I., Vyatkin V. Automatic inference of finite-state plant models from traces and temporal properties. *IEEE Transactions on Industrial Informatics*, 13(4), pp. 1521–1530, 2017. DOI: [10.1109/TII.2017.2670146](https://doi.org/10.1109/TII.2017.2670146). Accepted version: [Aalto repository](https://acris.aalto.fi/ws/portalfiles/portal/33889150/ELEC_Buzhinsky_etal_Automatic_Inference_of_Finite_IEEETraIndInf_13_1521_accepted.pdf)
 4. <a id="ref-iecon"></a>Buzhinsky I., Pakonen A., Vyatkin V. Scalable methods of discrete plant model generation for closed-loop model checking. *43rd Annual Conference of the IEEE Industrial Electronics Society (IECON)*, pp. 5483–5488. IEEE, 2017. DOI: [10.1109/IECON.2017.8216949](https://doi.org/10.1109/IECON.2017.8216949). Accepted version: [Aalto repository](https://acris.aalto.fi/ws/portalfiles/portal/33889716/ELEC_Buzhinsky_etal_Scalable_Methods_of_Discrete_IECON_2017_accepted.pdf)
-5. <a id="ref-etfa"></a>Buzhinsky I., Vyatkin V. Modular plant model synthesis from behavior traces and temporal properties. *22nd IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)*. IEEE, 2017. DOI: [10.1109/ETFA.2017.8247578](https://doi.org/10.1109/ETFA.2017.8247578). Accepted version: [Aalto repository](https://acris.aalto.fi/ws/portalfiles/portal/33889897/ELEC_Buzhinsky_etal_Modular_Plant_Model_Synthesis_ETFA_2019.pdf)
+5. <a id="ref-etfa"></a>Buzhinsky I., Vyatkin V. Modular plant model synthesis from behavior traces and temporal properties. *22nd IEEE International Conference on Emerging Technologies and Factory Automation (ETFA)*, pp. 1–7. IEEE, 2017. DOI: [10.1109/ETFA.2017.8247578](https://doi.org/10.1109/ETFA.2017.8247578). Accepted version: [Aalto repository](https://acris.aalto.fi/ws/portalfiles/portal/33889897/ELEC_Buzhinsky_etal_Modular_Plant_Model_Synthesis_ETFA_2019.pdf)
 
 If you use EFSM-tools in your research, please cite [[2]](#ref-sttt), or the paper describing the specific method you used. Citation metadata is also available in [CITATION.cff](CITATION.cff) (see "Cite this repository" on GitHub).
 
