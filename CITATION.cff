@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use EFSM-tools in your research, please cite the paper below, or the paper describing the specific method you used (see README.md)."
+title: "EFSM-tools: a toolset for finite-state machine synthesis from traces and temporal properties"
+type: software
+authors:
+  - family-names: Ulyantsev
+    given-names: Vladimir
+  - family-names: Buzhinsky
+    given-names: Igor
+  - family-names: Avdiukhin
+    given-names: Dmitrii
+repository-code: "https://github.com/ulyantsev/EFSM-tools"
+keywords:
+  - finite-state machine
+  - FSM synthesis
+  - SAT solver
+  - LTL
+  - plant model
+preferred-citation:
+  type: article
+  title: "Exact finite-state machine identification from scenarios and temporal properties"
+  authors:
+    - family-names: Ulyantsev
+      given-names: Vladimir
+    - family-names: Buzhinsky
+      given-names: Igor
+    - family-names: Shalyto
+      given-names: Anatoly
+  journal: "International Journal on Software Tools for Technology Transfer"
+  volume: 20
+  issue: 1
+  start: 35
+  end: 55
+  year: 2018
+  doi: "10.1007/s10009-016-0442-1"
+  url: "https://arxiv.org/abs/1601.06945"
