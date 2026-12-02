@@ -20,7 +20,7 @@ EFSM-tools is a toolset for finite-state machine (FSM) synthesis. It is mostly b
 
 The toolset implements the techniques described in the papers listed in [Publications and citing](#publications-and-citing).
 
-EFSM-tools is developed in Computer Technologies Laboratory, ITMO University. A related project by the same research group is the [toolset for deterministic finite automata (DFA) synthesis](https://github.com/ctlab/DFA-Inductor).
+EFSM-tools was developed in Computer Technologies Laboratory, ITMO University. A related project by the same research group is the [toolset for deterministic finite automata (DFA) synthesis](https://github.com/ctlab/DFA-Inductor).
 
 ## Prerequisites
 
@@ -240,6 +240,6 @@ If you use EFSM-tools in your research, please cite [[2]](#ref-sttt), or the pap
 
 ## Troubleshooting, questions, research collaboration, etc.
 
-For issues with the tool, bugs, etc., please open a [GitHub issue](https://github.com/ulyantsev/EFSM-tools/issues) or email Igor Buzhinsky (igor.buzhinsky@gmail.com).
+For issues with the tool, bugs, etc., please open a [GitHub issue](https://github.com/ulyantsev/EFSM-tools/issues).
 
 Regarding research collaboration, email Vladimir Ulyantsev (vl.ulyantsev@gmail.com) and Igor Buzhinsky (igor.buzhinsky@gmail.com).
