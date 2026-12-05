@@ -10,6 +10,8 @@ authors:
   - family-names: Avdiukhin
     given-names: Dmitrii
 repository-code: "https://github.com/ulyantsev/EFSM-tools"
+version: "1.0"
+date-released: "2026-12-05"
 keywords:
   - finite-state machine
   - FSM synthesis
