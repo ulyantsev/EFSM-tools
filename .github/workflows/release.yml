@@ -1,0 +1,90 @@
+# Builds the JARs with JDK 8.
+# - On pull requests and manual runs: uploads the zip as a workflow artifact.
+# - On a pushed tag v<digit>*: also creates a DRAFT GitHub release with the zip
+#   attached (or replaces the zip in an existing release for that tag).
+#   Review the notes and publish the draft manually.
+name: Build and draft release
+
+on:
+  push:
+    tags: ['v[0-9]*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      zip_name: ${{ steps.package.outputs.zip_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Install Ant
+        run: command -v ant || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ant)
+
+      - name: Build JARs
+        run: |
+          java -version
+          ant -version
+          ant
+
+      - name: Package
+        id: package
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="snapshot-${HEAD_SHA::7}"
+          fi
+          zip_name="efsm-tools-${version}-jars.zip"
+          zip -r "$zip_name" jars
+          unzip -l "$zip_name"
+          echo "zip_name=$zip_name" >> "$GITHUB_OUTPUT"
+
+      # The artifact holds the zip; its name has no .zip suffix, because
+      # GitHub serves every artifact as a zip archive.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: efsm-tools-jars
+          path: ${{ steps.package.outputs.zip_name }}
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: efsm-tools-jars
+
+      - name: Create or update draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ZIP_NAME: ${{ needs.build.outputs.zip_name }}
+        run: |
+          # "gh release view <tag>" does not find drafts, so search the list.
+          existing=$(gh release list --limit 1000 --json tagName \
+            --jq ".[] | select(.tagName == \"$GITHUB_REF_NAME\") | .tagName")
+          if [[ -n "$existing" ]]; then
+            gh release upload "$GITHUB_REF_NAME" "$ZIP_NAME" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$ZIP_NAME" \
+              --draft --verify-tag \
+              --title "EFSM-tools ${GITHUB_REF_NAME#v}" \
+              --generate-notes
+          fi

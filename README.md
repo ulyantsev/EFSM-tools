@@ -42,7 +42,7 @@ To build the toolset, move to the root of the project and run:
 ant
 ```
 
-The JAR executables will be generated in the `jars` directory. Then you can run a JAR tool like this and see the summary of its command line options:
+The JAR executables will be generated in the `jars` directory. Alternatively, download prebuilt JAR executables from the [releases page](https://github.com/ulyantsev/EFSM-tools/releases) (`efsm-tools-<version>-jars.zip`) and unpack the archive in the root of the project: it contains the `jars` directory. The prebuilt JARs require Java 8 or later. Then you can run a JAR tool like this and see the summary of its command line options:
 
 ```bash
 java -jar jars/<tool-name>.jar
