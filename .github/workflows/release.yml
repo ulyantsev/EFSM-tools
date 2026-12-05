@@ -1,0 +1,62 @@
+# Builds the JARs with JDK 8.
+# - On pull requests and manual runs: uploads the zip as a workflow artifact.
+# - On a pushed tag v*: also creates a DRAFT GitHub release with the zip attached.
+#   Review the notes and publish the draft manually.
+name: Build and draft release
+
+on:
+  push:
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Install Ant
+        run: command -v ant || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ant)
+
+      - name: Build JARs
+        run: |
+          java -version
+          ant -version
+          ant
+
+      - name: Package
+        id: package
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="snapshot-${GITHUB_SHA::7}"
+          fi
+          zip_name="efsm-tools-${version}-jars.zip"
+          zip -r "$zip_name" jars
+          unzip -l "$zip_name"
+          echo "zip_name=$zip_name" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.zip_name }}
+          path: ${{ steps.package.outputs.zip_name }}
+
+      - name: Create draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "${{ steps.package.outputs.zip_name }}" \
+            --draft --verify-tag \
+            --title "EFSM-tools ${GITHUB_REF_NAME#v}" \
+            --generate-notes
