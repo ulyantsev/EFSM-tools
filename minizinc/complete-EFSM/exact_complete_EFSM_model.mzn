@@ -1,5 +1,5 @@
 % MZN file model for EFSM induction
-% Author: Vladimir Ulyantsev (ulyantsev@rain.ifmo.ru)
+% Author: Vladimir Ulyantsev (vl.ulyantsev@gmail.com)
 
 % given constants and domains
 

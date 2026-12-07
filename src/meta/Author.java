@@ -5,7 +5,7 @@ package meta;
  */
 public enum Author {
     IB("Igor Buzhinsky", "igor.buzhinsky@gmail.com"),
-    VU("Vladimir Ulyantsev", "ulyantsev@rain.ifmo.ru");
+    VU("Vladimir Ulyantsev", "vl.ulyantsev@gmail.com");
 
     public String name;
     public String email;
