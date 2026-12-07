@@ -1,5 +1,5 @@
 # Comparision script for mzn-cpx and muaco
-# Author: Vladimir Ulyantsev (ulyantsev@rain.ifmo.ru)
+# Author: Vladimir Ulyantsev (vl.ulyantsev@gmail.com)
 
 import datetime
 import os

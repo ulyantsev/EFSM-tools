@@ -1,7 +1,10 @@
 <program xmlns:xsi = "http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation = "resources/program.xsd">
 
-    <!-- For input and output explanations, see the second page of http://rain.ifmo.ru/~chivdan/papers/2012/2012-GECCO12-Chivilikhin-Ulyantsev-Tsarev.pdf -->
+    <!-- For input and output explanations, see the second page of:
+         Chivilikhin D., Ulyantsev V., Tsarev F. Test-based extended finite-state machines induction with evolutionary algorithms and ant colony optimization.
+         Proceedings of the 14th Annual Conference Companion on Genetic and Evolutionary Computation (GECCO), pp. 603-606. ACM, 2012. DOI: 10.1145/2330784.2330883
+         https://dl.acm.org/doi/pdf/10.1145/2330784.2330883 -->
 
     <parameters>
         <populationSize>2000</populationSize>
