@@ -20,7 +20,10 @@ EFSM-tools is a toolset for finite-state machine (FSM) synthesis. It is mostly b
 
 The toolset implements the techniques described in the papers listed in [Publications and citing](#publications-and-citing).
 
-EFSM-tools was developed in Computer Technologies Laboratory, ITMO University. A related project by the same research group is the [toolset for deterministic finite automata (DFA) synthesis](https://github.com/ctlab/DFA-Inductor).
+EFSM-tools was developed in Computer Technologies Laboratory, ITMO University. Related projects by the same research group:
+
+* [Toolset for deterministic finite automata (DFA) synthesis](https://github.com/ctlab/DFA-Inductor)
+* MuACO toolset for EFSM synthesis based on ant colony optimization. Its Bitbucket repository is no longer available, but an archived copy exists in the Wayback Machine: [repository page](https://web.archive.org/web/20200712043302/https://bitbucket.org/chivilikhin_daniil/aco-for-automata), [source code archive](https://web.archive.org/web/20200712043302/https://bitbucket.org/chivilikhin_daniil/aco-for-automata/get/cdf9d926756e.zip) (about 79 MB)
 
 ## Prerequisites
 
