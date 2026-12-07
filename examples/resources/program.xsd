@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Schema of the MuACO configuration files (examples/*.xml).
-     Recovered from the MuACO repository by D. Chivilikhin (https://bitbucket.org/chivilikhin_daniil/aco-for-automata, no longer available),
+<!-- XML Schema for the input files of the genetic-algorithm EFSM induction tool (gabp.jar,
+     package ru.ifmo.ctddev.genetic.transducer), used by examples/elevator.xml and examples/cash-dispenser.xml.
+     examples/clock.xml does not validate against it: its tests lack <ptest> and its parameters lack <fixedOutput>.
+     Copied from D. Chivilikhin's MuACO repository (https://bitbucket.org/chivilikhin_daniil/aco-for-automata, no longer available),
      archived at https://web.archive.org/web/20200712043302/https://bitbucket.org/chivilikhin_daniil/aco-for-automata/get/cdf9d926756e.zip
-     (scripts/experiments/disser/parallel/ga/defaults/resources/program.xsd). -->
+     (scripts/experiments/disser/parallel/ga/defaults/resources/program.xsd; identical to program.xsd inside lib/gabp.jar).
+     The source repository had no explicit license. -->
 <xs:schema version="1.0" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:element name="program">
     <xs:complexType>
